@@ -1,0 +1,417 @@
+=== REQUEST START: 2025-12-16 10:05:22 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216100523-6150
+15. Sale inserted: ID=11
+16. Item added: ProdID=30, Qty=1, Stock: 180 -> 179
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":11,"sale_reference":"SALE-20251216100523-6150","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:05:33 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216100533-7080
+15. Sale inserted: ID=12
+16. Item added: ProdID=30, Qty=1, Stock: 179 -> 178
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":12,"sale_reference":"SALE-20251216100533-7080","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:05:45 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 130 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":900,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 900
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216100545-8095
+15. Sale inserted: ID=13
+16. Item added: ProdID=30, Qty=1, Stock: 178 -> 177
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":13,"sale_reference":"SALE-20251216100545-8095","total_amount":55,"amount_paid":900,"change":845}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:06:33 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 130 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":900,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 900
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216100634-8719
+15. Sale inserted: ID=14
+16. Item added: ProdID=30, Qty=1, Stock: 177 -> 176
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":14,"sale_reference":"SALE-20251216100634-8719","total_amount":55,"amount_paid":900,"change":845}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:19:01 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216101901-9242
+15. Sale inserted: ID=16
+16. Item added: ProdID=30, Qty=1, Stock: 176 -> 175
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":16,"sale_reference":"SALE-20251216101901-9242","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:19:12 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216101912-6989
+15. Sale inserted: ID=17
+16. Item added: ProdID=30, Qty=1, Stock: 175 -> 174
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":17,"sale_reference":"SALE-20251216101912-6989","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 10:22:56 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216102256-1422
+15. Sale inserted: ID=18
+16. Item added: ProdID=30, Qty=1, Stock: 174 -> 173
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":18,"sale_reference":"SALE-20251216102256-1422","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 11:36:20 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216113620-4304
+15. Sale inserted: ID=19
+16. Item added: ProdID=30, Qty=1, Stock: 173 -> 172
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":19,"sale_reference":"SALE-20251216113620-4304","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:01 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 177 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":2131,"items":[{"product_id":17,"quantity":1,"price":null},{"product_id":36,"quantity":1,"price":null}]}
+9. JSON decoded successfully
+10. Found 2 items
+11. Payment: cash, Amount: 2131
+12. Total calculated: 0
+13. Transaction started
+14. Sale reference: SALE-20251216135001-1295
+15. Sale inserted: ID=20
+16. Item added: ProdID=17, Qty=1, Stock: 70 -> 69
+16. Item added: ProdID=36, Qty=1, Stock: 200 -> 199
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":20,"sale_reference":"SALE-20251216135001-1295","total_amount":0,"amount_paid":2131,"change":2131}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:02 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 177 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":2131,"items":[{"product_id":17,"quantity":1,"price":null},{"product_id":36,"quantity":1,"price":null}]}
+9. JSON decoded successfully
+10. Found 2 items
+11. Payment: cash, Amount: 2131
+12. Total calculated: 0
+13. Transaction started
+14. Sale reference: SALE-20251216135002-3999
+15. Sale inserted: ID=21
+16. Item added: ProdID=17, Qty=1, Stock: 69 -> 68
+16. Item added: ProdID=36, Qty=1, Stock: 199 -> 198
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":21,"sale_reference":"SALE-20251216135002-3999","total_amount":0,"amount_paid":2131,"change":2131}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:03 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 177 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":2131,"items":[{"product_id":17,"quantity":1,"price":null},{"product_id":36,"quantity":1,"price":null}]}
+9. JSON decoded successfully
+10. Found 2 items
+11. Payment: cash, Amount: 2131
+12. Total calculated: 0
+13. Transaction started
+14. Sale reference: SALE-20251216135003-4262
+15. Sale inserted: ID=22
+16. Item added: ProdID=17, Qty=1, Stock: 68 -> 67
+16. Item added: ProdID=36, Qty=1, Stock: 198 -> 197
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":22,"sale_reference":"SALE-20251216135003-4262","total_amount":0,"amount_paid":2131,"change":2131}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:17 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135017-7631
+15. Sale inserted: ID=23
+16. Item added: ProdID=30, Qty=1, Stock: 172 -> 171
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":23,"sale_reference":"SALE-20251216135017-7631","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:18 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135018-5809
+15. Sale inserted: ID=24
+16. Item added: ProdID=30, Qty=1, Stock: 171 -> 170
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":24,"sale_reference":"SALE-20251216135018-5809","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:18 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135018-9047
+15. Sale inserted: ID=25
+16. Item added: ProdID=30, Qty=1, Stock: 170 -> 169
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":25,"sale_reference":"SALE-20251216135018-9047","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:19 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135019-9537
+15. Sale inserted: ID=26
+16. Item added: ProdID=30, Qty=1, Stock: 169 -> 168
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":26,"sale_reference":"SALE-20251216135019-9537","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:19 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135019-7362
+15. Sale inserted: ID=27
+16. Item added: ProdID=30, Qty=1, Stock: 168 -> 167
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":27,"sale_reference":"SALE-20251216135019-7362","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:19 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135019-3084
+15. Sale inserted: ID=28
+16. Item added: ProdID=30, Qty=1, Stock: 167 -> 166
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":28,"sale_reference":"SALE-20251216135019-3084","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+
+=== REQUEST START: 2025-12-16 13:50:19 ===
+1. Headers set
+2. Output buffer started
+3. Database connected
+4. Auth class loaded
+5. Auth object created
+6. User is logged in
+7. Current user: admin
+8. Input received: 129 bytes
+   Data: {"customer_name":"Walk-in Customer","payment_method":"cash","amount_paid":55,"items":[{"product_id":30,"quantity":1,"price":55}]}
+9. JSON decoded successfully
+10. Found 1 items
+11. Payment: cash, Amount: 55
+12. Total calculated: 55
+13. Transaction started
+14. Sale reference: SALE-20251216135019-3667
+15. Sale inserted: ID=29
+16. Item added: ProdID=30, Qty=1, Stock: 166 -> 165
+17. Transaction committed
+18. SUCCESS - Sending response
+{"success":true,"message":"Transaction successful","sale_id":29,"sale_reference":"SALE-20251216135019-3667","total_amount":55,"amount_paid":55,"change":0}
+=== REQUEST END ===
+

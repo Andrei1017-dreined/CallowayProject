@@ -1,0 +1,328 @@
+<?php
+/**
+ * Process Sale API
+ * Handles POS checkout transactions with proper database schema
+ */
+
+// Set headers FIRST before any output or session start
+header('Content-Type: application/json');
+
+// Suppress all errors from being output (log them instead)
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+
+// Start clean output buffer
+while (ob_get_level()) ob_end_clean();
+ob_start();
+
+require_once 'db_connection.php';
+require_once 'Auth.php';
+
+// Check authentication
+$auth = new Auth($conn);
+if (!$auth->isLoggedIn()) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+    exit;
+}
+
+if (!$auth->hasPermission('pos.access')) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Access denied']);
+    exit;
+}
+
+// Get current user
+$currentUser = $auth->getCurrentUser();
+$userId = $currentUser['user_id'];
+
+// Get JSON input
+$input = file_get_contents('php://input');
+$data = json_decode($input, true);
+
+if (!$data) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Invalid JSON data']);
+    exit;
+}
+
+// Validate required fields
+if (!isset($data['items']) || !is_array($data['items']) || empty($data['items'])) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'No items in cart']);
+    exit;
+}
+
+if (!isset($data['payment_method']) || empty($data['payment_method'])) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Payment method required']);
+    exit;
+}
+
+if (!isset($data['amount_paid']) || !is_numeric($data['amount_paid'])) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Amount paid required']);
+    exit;
+}
+
+// Extract data
+$customerName = isset($data['customer_name']) ? trim($data['customer_name']) : 'Walk-in Customer';
+$paymentMethod = trim($data['payment_method']);
+$amountPaid = floatval($data['amount_paid']);
+$items = $data['items'];
+
+// Validate payment method
+$validPaymentMethods = ['cash', 'card', 'gcash', 'paymaya'];
+if (!in_array($paymentMethod, $validPaymentMethods)) {
+    if (ob_get_level()) ob_end_clean();
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Invalid payment method']);
+    exit;
+}
+
+try {
+    // Start transaction
+    $conn->begin_transaction();
+    
+    // Calculate total and validate stock
+    $totalAmount = 0;
+    $validatedItems = [];
+    
+    foreach ($items as $item) {
+        if (!isset($item['product_id']) || !isset($item['quantity']) || !isset($item['price'])) {
+            throw new Exception('Invalid item data');
+        }
+        
+        $productId = intval($item['product_id']);
+        $quantity = intval($item['quantity']);
+        $price = floatval($item['price']);
+        
+        if ($quantity <= 0) {
+            throw new Exception('Invalid quantity');
+        }
+        
+        // Check product exists and get current stock
+        $checkStmt = $conn->prepare("
+            SELECT product_id, name, stock_quantity, price 
+            FROM products 
+            WHERE product_id = ? AND is_active = 1
+        ");
+        $checkStmt->bind_param("i", $productId);
+        $checkStmt->execute();
+        $result = $checkStmt->get_result();
+        $product = $result->fetch_assoc();
+        $checkStmt->close();
+        
+        if (!$product) {
+            throw new Exception("Product ID {$productId} not found or inactive");
+        }
+        
+        // Check stock availability
+        if ($product['stock_quantity'] < $quantity) {
+            throw new Exception("Insufficient stock for {$product['name']}. Available: {$product['stock_quantity']}");
+        }
+        
+        // For testing: Use database price instead of validating
+        $dbPrice = floatval($product['price']);
+        $price = $dbPrice; // Override with database price
+        
+        // Verify price hasn't changed significantly (allow 1% variance for rounding)
+        // DISABLED FOR TESTING
+        // $priceDiff = abs($dbPrice - $price);
+        // if ($priceDiff > ($dbPrice * 0.01)) {
+        //     throw new Exception("Price mismatch for {$product['name']}");
+        // }
+        
+        $subtotal = $price * $quantity;
+        $totalAmount += $subtotal;
+        
+        $validatedItems[] = [
+            'product_id' => $productId,
+            'name' => $product['name'],
+            'quantity' => $quantity,
+            'price' => $price,
+            'subtotal' => $subtotal,
+            'current_stock' => $product['stock_quantity']
+        ];
+    }
+    
+    // Validate amount paid is sufficient
+    if ($amountPaid < $totalAmount) {
+        throw new Exception('Amount paid is less than total amount');
+    }
+    
+    $changeAmount = $amountPaid - $totalAmount;
+    
+    // Generate sale reference
+    $saleReference = 'SALE-' . date('YmdHis') . '-' . rand(1000, 9999);
+    
+    // Get cashier name from current user
+    $cashier = isset($currentUser['full_name']) ? $currentUser['full_name'] : $currentUser['username'];
+    
+    // Insert sale record
+    $insertSaleStmt = $conn->prepare("
+        INSERT INTO sales (
+            sale_reference, 
+            total, 
+            payment_method, 
+            paid_amount,
+            change_amount,
+            cashier
+        ) VALUES (?, ?, ?, ?, ?, ?)
+    ");
+    $insertSaleStmt->bind_param(
+        "sdddds",
+        $saleReference,
+        $totalAmount,
+        $paymentMethod,
+        $amountPaid,
+        $changeAmount,
+        $cashier
+    );
+    
+    if (!$insertSaleStmt->execute()) {
+        throw new Exception('Failed to create sale record: ' . $insertSaleStmt->error);
+    }
+    
+    $saleId = $conn->insert_id;
+    $insertSaleStmt->close();
+    
+    // Insert sale items and update stock
+    $insertItemStmt = $conn->prepare("
+        INSERT INTO sale_items (
+            sale_id, 
+            product_id, 
+            quantity, 
+            price, 
+            subtotal
+        ) VALUES (?, ?, ?, ?, ?)
+    ");
+    
+    $updateStockStmt = $conn->prepare("
+        UPDATE products 
+        SET stock_quantity = stock_quantity - ?
+        WHERE product_id = ?
+    ");
+    
+    foreach ($validatedItems as $item) {
+        // Insert sale item
+        $insertItemStmt->bind_param(
+            "iiidd",
+            $saleId,
+            $item['product_id'],
+            $item['quantity'],
+            $item['price'],
+            $item['subtotal']
+        );
+        
+        if (!$insertItemStmt->execute()) {
+            throw new Exception('Failed to insert sale item: ' . $insertItemStmt->error);
+        }
+        
+        // Update product stock
+        $updateStockStmt->bind_param(
+            "ii",
+            $item['quantity'],
+            $item['product_id']
+        );
+        
+        if (!$updateStockStmt->execute()) {
+            throw new Exception('Failed to update stock: ' . $updateStockStmt->error);
+        }
+        
+        // Verify stock was updated correctly
+        if ($updateStockStmt->affected_rows === 0) {
+            throw new Exception("Failed to update stock for product ID {$item['product_id']}");
+        }
+    }
+    
+    $insertItemStmt->close();
+    $updateStockStmt->close();
+    
+    // Insert payment record (optional, if sale_payments table exists)
+    try {
+        $insertPaymentStmt = $conn->prepare("
+            INSERT INTO sale_payments (
+                sale_id,
+                payment_method,
+                amount_paid,
+                change_amount,
+                payment_date
+            ) VALUES (?, ?, ?, ?, NOW())
+        ");
+        
+        if ($insertPaymentStmt) {
+            $insertPaymentStmt->bind_param(
+                "isdd",
+                $saleId,
+                $paymentMethod,
+                $amountPaid,
+                $changeAmount
+            );
+            $insertPaymentStmt->execute();
+            $insertPaymentStmt->close();
+        }
+    } catch (Exception $e) {
+        // Ignore if sale_payments table doesn't exist
+        // Main sale is recorded in sales table
+    }
+    
+    // Commit transaction
+    $conn->commit();
+    
+    // Log successful transaction
+    error_log(sprintf(
+        "POS Sale Completed - ID: %d, User: %d, Total: %.2f, Items: %d, Payment: %s",
+        $saleId,
+        $userId,
+        $totalAmount,
+        count($validatedItems),
+        $paymentMethod
+    ));
+    
+    // Return success response
+    $response = json_encode([
+        'success' => true,
+        'message' => 'Transaction successful',
+        'sale_id' => $saleId,
+        'total_amount' => $totalAmount,
+        'amount_paid' => $amountPaid,
+        'change' => $changeAmount,
+        'items_count' => count($validatedItems)
+    ]);
+    
+} catch (Exception $e) {
+    // Rollback transaction on error
+    $conn->rollback();
+    
+    // Log error with full details
+    error_log("POS Transaction Failed - User: {$userId}, Error: " . $e->getMessage());
+    error_log("Stack trace: " . $e->getTraceAsString());
+    
+    // Return error response with debug info
+    http_response_code(400);
+    $response = json_encode([
+        'success' => false,
+        'message' => $e->getMessage(),
+        'debug' => [
+            'file' => basename($e->getFile()),
+            'line' => $e->getLine(),
+            'user_id' => isset($userId) ? $userId : 'unknown'
+        ]
+    ]);
+}
+
+// Clean output buffer and send only JSON
+if (ob_get_level()) ob_end_clean();
+echo $response;
+
+$conn->close();
+exit;
+?>
